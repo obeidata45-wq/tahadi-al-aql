@@ -1,0 +1,15 @@
+{
+  "name": "تحدي العقل",
+  "short_name": "تحدي العقل",
+  "description": "لعبة ألغاز عربية متنوعة تعمل دون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06142d",
+  "theme_color": "#07152f",
+  "icons": [
+    {"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
