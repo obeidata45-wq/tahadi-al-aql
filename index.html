@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a35">
+<title>تحدي العقل</title>
+<style>
+:root{--bg:#0b1226;--panel:#15213e;--panel2:#1b2b4d;--gold:#f5c451;--txt:#f7f8fc;--muted:#aab6ce;--green:#43d49a;--red:#ff6b7b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#263c68 0,#101a35 42%,#090f20 100%);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:18px 16px 30px}.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 20px}.brand{font-size:22px;font-weight:900}.brand span{color:var(--gold)}.pill{background:#243657;border:1px solid #3b5077;padding:8px 12px;border-radius:20px;color:var(--gold);font-size:13px}
+.hero{background:linear-gradient(135deg,#1b2c50,#111c37);border:1px solid #34496d;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 14px 35px #0005}.brain{font-size:55px;filter:drop-shadow(0 4px 12px #f5c45155)}h1{font-size:28px;margin:8px 0;color:var(--gold)}.sub{color:var(--muted);font-size:14px;line-height:1.7}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.stat{background:#172442;border:1px solid #2b3d61;border-radius:15px;padding:12px 6px;text-align:center}.stat b{display:block;color:var(--gold);font-size:20px;margin-bottom:4px}.stat small{color:var(--muted)}
+.card{background:linear-gradient(150deg,#1b2b4c,#121e39);border:1px solid #34496b;border-radius:22px;padding:18px;margin-top:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.label{font-size:13px;color:var(--muted)}.level{font-weight:bold;color:var(--gold)}.track{height:7px;background:#091226;border-radius:9px;overflow:hidden;margin:12px 0 18px}.fill{height:100%;background:linear-gradient(90deg,#e6a92e,#ffe08a);width:0%;transition:width .3s}
+.tag{display:inline-block;border-radius:18px;padding:6px 11px;font-size:12px;background:#243b5e;color:#9fd8ff;margin-bottom:12px}.question{font-size:20px;line-height:1.8;margin:4px 0 18px;font-weight:700}.answers{display:grid;gap:10px}.answer{width:100%;border:1px solid #3a4e73;background:#1a2a49;color:var(--txt);padding:14px;border-radius:14px;text-align:right;font-size:16px;font-family:inherit;transition:.15s}.answer:active{transform:scale(.985)}.answer.correct{border-color:var(--green);background:#17463e}.answer.wrong{border-color:var(--red);background:#51283a}.answer:disabled{opacity:1}.feedback{margin-top:14px;padding:13px;border-radius:14px;line-height:1.7;background:#102b2b;border:1px solid #28745e}.feedback.bad{background:#3a2030;border-color:#854357}.btn{border:0;border-radius:15px;background:linear-gradient(135deg,#f6d477,#e8a82d);color:#1b2030;font-weight:900;font-size:16px;padding:15px;width:100%;font-family:inherit;margin-top:14px;box-shadow:0 7px 18px #d99c2e33}.btn.secondary{background:#243657;color:#fff;border:1px solid #3c5278;box-shadow:none}.hint{color:#f5d27d;font-size:13px;margin-top:12px;line-height:1.6}.hidden{display:none}.footer{text-align:center;color:#7585a5;font-size:11px;margin-top:20px}.medal{font-size:58px;text-align:center}.result{text-align:center}.result strong{display:block;font-size:34px;color:var(--gold);margin:12px}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">🧠 تحدي <span>العقل</span></div><div class="pill">✦ لعبة الذكاء</div></header>
+<section class="hero"><div class="brain">🧩</div><h1>اختبر قوة عقلك</h1><div class="sub">حل الألغاز، اجمع النجوم، وتقدّم من السهل إلى التحديات الأصعب.</div></section>
+<div class="stats"><div class="stat"><b id="score">0</b><small>النقاط</small></div><div class="stat"><b id="done">0/30</b><small>المراحل</small></div><div class="stat"><b id="stars">☆ 0</b><small>النجوم</small></div></div>
+<section class="card" id="game">
+<div class="row"><span class="label" id="level">المستوى 1 من 30</span><span class="level" id="difficulty">سهل</span></div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<div class="tag" id="category">لغز تفكير</div>
+<div class="question" id="question">...</div>
+<div class="answers" id="answers"></div>
+<div id="feedback" class="hidden"></div>
+<div class="hint" id="hint"></div>
+<button class="btn secondary" id="hintBtn">💡 تلميح</button>
+<button class="btn hidden" id="nextBtn">اللغز التالي ←</button>
+</section>
+<section class="card result hidden" id="result"><div class="medal">🏆</div><h1>أحسنت!</h1><div class="sub">أنهيت جميع مراحل تحدي العقل</div><strong id="finalScore">0 نقطة</strong><button class="btn" id="restart">العب من جديد</button></section>
+<div class="footer">تحدي العقل • فكّر بهدوء، فكل لغز له حل</div>
+</main>
+<script>
+const questions=[
+["شيء له أسنان لكنه لا يعض، ما هو؟",["المشط","الأسد","التمساح","القطة"],0,"ألغاز عامة","فكّر في شيء نستخدمه للشعر."],
+["ما الشيء الذي كلما أخذت منه كبر؟",["البحر","الحفرة","الجبل","الصندوق"],1,"ألغاز عامة","يكون في الأرض."],
+["إذا أخذت تفاحتين من 3 تفاحات، كم تفاحة معك؟",["واحدة","اثنتان","ثلاث","خمس"],1,"ألغاز حسابية","السؤال يسأل عمّا معك أنت."],
+["ما الشيء الذي له عين ولا يرى؟",["الإنسان","الإبرة","النسر","الحصان"],1,"ألغاز عامة","نستخدمه في الخياطة."],
+["ما العدد التالي: 2، 4، 6، 8؟",["9","10","12","14"],1,"أنماط وأرقام","أضف 2 كل مرة."],
+["أين يوجد البحر بلا ماء؟",["في الخريطة","في الصحراء","في السماء","في الجبل"],0,"ألغاز عامة","ابحث عن صورة أو رسم."],
+["ما الشيء الذي يكتب ولا يقرأ؟",["الكتاب","القلم","الطالب","المعلم"],1,"ألغاز عامة","تستخدمه في المدرسة."],
+["كم شهراً في السنة يحتوي على 28 يوماً؟",["شهر واحد","شهران","6 أشهر","كل الشهور"],3,"ألغاز خداع","كل شهر يحتوي على اليوم 28."],
+["ما العدد الناقص: 5، 10، 15، ؟، 25",["18","20","22","30"],1,"أنماط وأرقام","الزيادة ثابتة."],
+["شيء يمشي بلا قدمين ويبكي بلا عينين، ما هو؟",["السحاب","الكرسي","الحجر","الكتاب"],0,"ألغاز عامة","تراه في السماء وقد ينزل المطر."],
+["إذا كان اليوم الثلاثاء، فما اليوم بعد 3 أيام؟",["الخميس","الجمعة","السبت","الأحد"],1,"ألغاز حسابية","عدّ الأربعاء ثم الخميس ثم الجمعة."],
+["ما العدد الذي إذا ضربته بنفسه كان 49؟",["6","7","8","9"],1,"رياضيات","ما العدد الذي حاصل ضربه في نفسه 49؟"],
+["لديك 10 شموع، انطفأت 3، كم شمعة بقيت؟",["7","3","10","13"],2,"ألغاز خداع","الشموع التي لم تنطفئ ستذوب، والمنطفئة تبقى."],
+["ما الشيء الذي كلما زاد نقص؟",["العمر المتبقي","المال","الطول","الوزن"],0,"ألغاز تفكير","فكّر في الوقت."],
+["أكمل السلسلة: 1، 2، 4، 8، ؟",["10","12","16","18"],2,"أنماط وأرقام","ضاعف العدد السابق."],
+["أم أحمد لديها أربعة أبناء: شمال وجنوب وشرق، ما اسم الرابع؟",["غرب","أحمد","علي","سعيد"],1,"ألغاز خداع","اقرأ بداية السؤال."],
+["إذا كان 3 عمال ينجزون عملاً في 3 أيام، فكم يحتاج 6 عمال بالمعدل نفسه؟",["يوم ونصف","3 أيام","6 أيام","9 أيام"],0,"رياضيات","عدد العمال تضاعف."],
+["ما العدد التالي: 3، 6، 12، 24؟",["30","36","48","60"],2,"أنماط وأرقام","اضرب في 2."],
+["لديك 8 كرات، واحدة أثقل. ما أقل عدد وزنات بميزان كفتين لتحديدها؟",["واحدة","اثنتان","ثلاث","أربع"],1,"ألغاز منطق","قسّمها إلى ثلاث مجموعات."],
+["رجل نظر إلى صورة وقال: ليس لي أخ ولا أخت، لكن والد هذا الشخص هو ابن أبي. من في الصورة؟",["ابنه","والده","عمه","جده"],0,"ألغاز منطق","ابن أبي هو الرجل نفسه."],
+["ما العدد التالي: 1، 1، 2، 3، 5، 8؟",["11","12","13","14"],2,"أنماط وأرقام","اجمع آخر عددين."],
+["ساعة تدق 6 دقات في 5 ثوانٍ، كم تحتاج 12 دقة؟",["10 ثوانٍ","11 ثانية","12 ثانية","15 ثانية"],1,"ألغاز منطق","بين 6 دقات توجد 5 فواصل زمنية."],
+["لدى مزارع 17 خروفاً، ماتت كلها ما عدا 9. كم بقي؟",["8","9","17","26"],1,"ألغاز خداع","انتبه لعبارة ما عدا."],
+["ما العدد الذي إذا أضفت نصفه إليه أصبح 18؟",["9","12","15","16"],1,"رياضيات","العدد مع نصفه يساوي 18."],
+["ثلاثة أعداد متتالية مجموعها 36، ما العدد الأوسط؟",["10","11","12","13"],2,"رياضيات","الأعداد تحيط بالعدد الأوسط."],
+["إذا كانت 5 آلات تصنع 5 قطع في 5 دقائق، فكم تصنع 100 آلة في 5 دقائق؟",["5","20","50","100"],3,"ألغاز منطق","كل آلة تصنع قطعة في المدة نفسها."],
+["ما العدد التالي: 2، 6، 12، 20، 30؟",["36","40","42","44"],2,"أنماط وأرقام","الفروق تزيد 2 كل مرة."],
+["أب عمره 40 وابنه 10، بعد كم سنة يصبح عمر الأب ضعف عمر الابن؟",["10","15","20","25"],2,"رياضيات","أضف العدد نفسه للعمرين."],
+["لديك 3 صناديق: تفاح، برتقال، ومختلط، وكل الملصقات خاطئة. ما أقل عدد ثمرات تسحبها لتعرف محتوياتها؟",["واحدة","اثنتان","ثلاث","أربع"],0,"ألغاز منطق","اسحب من الصندوق المكتوب عليه مختلط."],
+["ما أصغر عدد موجب يقبل القسمة على 2 و3 و4 و5 و6؟",["30","40","50","60"],3,"رياضيات","ابحث عن المضاعف المشترك الأصغر."]
+];
+let index=Number(localStorage.getItem('taa_index')||0), score=Number(localStorage.getItem('taa_score')||0), stars=Number(localStorage.getItem('taa_stars')||0), answered=false, hintUsed=false;
+index=Math.min(index,questions.length-1);
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('taa_index',index);localStorage.setItem('taa_score',score);localStorage.setItem('taa_stars',stars)}
+function render(){
+ if(index>=questions.length){$('game').classList.add('hidden');$('result').classList.remove('hidden');$('finalScore').textContent=score+' نقطة';return}
+ const q=questions[index];answered=false;hintUsed=false;
+ $('game').classList.remove('hidden');$('result').classList.add('hidden');
+ $('level').textContent=`المستوى ${index+1} من ${questions.length}`;
+ $('difficulty').textContent=index<10?'سهل':index<20?'متوسط':'صعب';
+ $('progress').style.width=((index)/questions.length*100)+'%';
+ $('category').textContent=q[3];$('question').textContent=q[0];$('hint').textContent='';
+ $('feedback').className='hidden';$('feedback').textContent='';
+ $('nextBtn').classList.add('hidden');$('hintBtn').classList.remove('hidden');
+ $('answers').innerHTML='';
+ q[1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(1571+i)+'. '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b)});
+ $('score').textContent=score;$('done').textContent=index+'/'+questions.length;$('stars').textContent='★ '+stars;
+}
+function choose(i,button){
+ if(answered)return;answered=true;let q=questions[index], correct=i===q[2];
+ [...$('answers').children].forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+ let f=$('feedback');f.className='feedback'+(correct?'':' bad');f.textContent=(correct?'إجابة صحيحة! أحسنت ⭐ ':'ليست الإجابة الصحيحة. ') + 'التفسير: '+q[5];
+ if(correct){score+=10;stars++;}else{score=Math.max(0,score);}
+ $('score').textContent=score;$('stars').textContent='★ '+stars;$('hintBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');save();
+}
+$('hintBtn').onclick=()=>{if(!hintUsed){$('hint').textContent='💡 تلميح: '+questions[index][5];hintUsed=true;}};
+$('nextBtn').onclick=()=>{index++;save();render()};
+$('restart').onclick=()=>{index=0;score=0;stars=0;save();render()};
+render();
+</script></body></html>
